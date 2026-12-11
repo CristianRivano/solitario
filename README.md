@@ -1,0 +1,2 @@
+# solitario
+Juego Solitario
