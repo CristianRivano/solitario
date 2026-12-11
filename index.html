@@ -17,8 +17,8 @@
         -webkit-tap-highlight-color: transparent;
       }
       .playing-card {
-        width: 84px;
-        height: 120px;
+        width: 85px;
+        height: 119px;
         background: #fdf3e7;
         border: 1px solid rgba(36, 10, 14, 0.25);
         border-radius: 10px;
@@ -97,8 +97,8 @@
       }
       @media (min-width: 768px) {
         .playing-card {
-          width: 108px;
-          height: 156px;
+          width: 110px;
+          height: 154px;
           padding: 6px 7px;
         }
       }
@@ -144,8 +144,8 @@
         user-select: none;
       }
       .empty-slot {
-        width: 84px;
-        height: 120px;
+        width: 85px;
+        height: 119px;
         border-radius: 10px;
         border: 1px dashed rgba(229, 168, 83, 0.35);
         background: rgba(36, 10, 14, 0.35);
@@ -158,8 +158,8 @@
       }
       @media (min-width: 768px) {
         .empty-slot {
-          width: 108px;
-          height: 156px;
+          width: 110px;
+          height: 154px;
         }
       }
       .empty-slot:hover {
@@ -288,6 +288,10 @@
         return `${c.suit}-${v}`;
       }
 
+      function backImgName() {
+        return "spades-back-red";
+      }
+
       function renderCardInner(c) {
         const label = getCardLabel(c.value);
         const sym = suitSym(c.suit);
@@ -302,6 +306,10 @@
         </div>
         <img class="playing-card-image z-20" src="cartas/${cardImgName(c)}.webp" alt="${label}${sym}" draggable="false" onerror="this.style.display='none'" />
       `;
+      }
+
+      function renderCardBack() {
+        return `<img class="playing-card-image z-20" src="cartas/${backImgName()}.webp" alt="Dorso" draggable="false" onerror="this.style.display='none'" />`;
       }
 
       function renderFoundationIcon(suitId) {
@@ -413,7 +421,7 @@
         if (state.stock.length === 0) {
           stockEl.innerHTML = `<div class="empty-slot flex-col gap-1" title="Reciclar descarte"><i class="fa-solid fa-rotate-left text-[#e5a853]/70 text-sm"></i><span class="text-[10px] text-[#fdf3e7]/60 font-semibold">Reciclar</span></div>`;
         } else {
-          stockEl.innerHTML = `<div class="playing-card card-back flex items-center justify-center relative" title="Robar carta"><span class="absolute bottom-1 left-1/2 -translate-x-1/2 text-[9px] font-bold text-[#fdf3e7] bg-[#240a0e]/80 px-1 py-0 rounded border border-[#e5a853]/30">${state.stock.length}</span></div>`;
+          stockEl.innerHTML = `<div class="playing-card card-back flex items-center justify-center relative" title="Robar carta">${renderCardBack()}<span class="absolute bottom-1 left-1/2 -translate-x-1/2 text-[9px] font-bold text-[#fdf3e7] bg-[#240a0e]/80 px-1 py-0 rounded border border-[#e5a853]/30">${state.stock.length}</span></div>`;
         }
 
         const wasteEl = document.getElementById("waste-pile");
@@ -442,7 +450,7 @@
         const isMobile = window.innerWidth < 768;
         const downOffset = isMobile ? 8 : 10;
         const upOffset = isMobile ? 16 : 20;
-        const cardHeight = isMobile ? 120 : 156;
+        const cardHeight = isMobile ? 119 : 154;
 
         tCont.innerHTML = state.tableau.map((col, ci) => {
           let html = "";
@@ -454,7 +462,7 @@
               const isSelected = state.selected && state.selected.type === "tableau" && state.selected.col === ci && idx >= state.selected.idx;
               const isAnim = state.anim && state.anim.kind === "tableau" && state.anim.idx === ci && idx === col.length - 1;
               if (!c.faceUp) {
-                html += `<div class="playing-card card-back absolute left-0" style="top: ${currentTop}px; z-index: ${idx + 1};" onclick="clickTableau(${ci}, ${idx})"></div>`;
+                html += `<div class="playing-card card-back absolute left-0" style="top: ${currentTop}px; z-index: ${idx + 1};" onclick="clickTableau(${ci}, ${idx})">${renderCardBack()}</div>`;
                 currentTop += downOffset;
               } else {
                 html += `<div class="playing-card absolute left-0 ${isSelected ? "selected" : ""} ${isAnim ? state.anim.type : ""}" style="top: ${currentTop}px; z-index: ${idx + 10};" onclick="clickTableau(${ci}, ${idx})" ondblclick="event.stopPropagation(); autoSendToFoundation('tableau', ${ci}, ${idx})">${renderCardInner(c)}</div>`;
@@ -465,7 +473,7 @@
           const totalHeight = col.length === 0
             ? cardHeight
             : currentTop - (col[col.length - 1].faceUp ? upOffset : downOffset) + cardHeight + 12;
-          return `<div class="relative flex-shrink-0 w-[84px] md:w-[108px]" style="height: ${totalHeight}px;">${html}</div>`;
+          return `<div class="relative flex-shrink-0 w-[85px] md:w-[110px]" style="height: ${totalHeight}px;">${html}</div>`;
         }).join("");
 
         state.anim = null;
